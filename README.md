@@ -44,8 +44,10 @@ Opsdash supports Nextcloud installations, but it is an independent third-party a
 
 | Branch | Nextcloud | App version |
 | --- | --- | --- |
-| `master` | 31-34 | 0.8.3 |
+| `master` | 31-35 | 0.8.5 |
 | `release/0.5.x` | 30-33 | Store-ready line |
+
+The current compatibility matrix covers Nextcloud 31–34 on PHP 8.2/8.3 and Nextcloud 35 on PHP 8.3/8.4/8.5. Both Forgejo and GitHub server tests read `.github/ci-matrix.json`.
 
 ## Install
 Install from the Nextcloud App Store as a third-party app (when published) or place `opsdash` in `custom_apps/` and enable it:
@@ -67,6 +69,7 @@ PLAYWRIGHT_BASE_URL=http://localhost:8093 npm run test:e2e
 ```
 
 - `make start` starts the local Nextcloud 33 dev container on `http://localhost:8093`.
+- `make start35` starts the Nextcloud 35 container on `http://localhost:8096` (PHP 8.3).
 - `make start34` starts the Nextcloud 34 container on `http://localhost:8095`.
 - `make start33` starts the same Nextcloud 33 stack explicitly.
 - `make start32` starts the Nextcloud 32 container on `http://localhost:8092`.
@@ -114,7 +117,7 @@ make smoke
 
 ## Packaging
 ```bash
-make release VERSION=0.8.3
+make release VERSION=0.8.5
 ```
 
 One-step release helper:
@@ -124,21 +127,21 @@ One-step release helper:
 
 Manual packaging only:
 ```bash
-make appstore VERSION=0.8.3
+make appstore VERSION=0.8.5
 ```
 
 Produces `build/dist/opsdash-<version>.tar.gz` (unsigned).  
 Sign separately with:
 ```bash
-make sign VERSION=0.8.3 SIGN_PRIVATE_KEY_FILE=/secure/path/privkey.pem SIGN_CERT_FILE=/secure/path/cert.crt SIGN_CONTAINER=nc33-dev
+make sign VERSION=0.8.5 SIGN_PRIVATE_KEY_FILE=/secure/path/privkey.pem SIGN_CERT_FILE=/secure/path/cert.crt SIGN_CONTAINER=nc33-dev
 ```
 Upload the signed tarball with:
 ```bash
-FORGEJO_TOKEN=<token> make upload VERSION=0.8.3 RELEASE_TAG=v0.8.3
+FORGEJO_TOKEN=<token> make upload VERSION=0.8.5 RELEASE_TAG=v0.8.5
 ```
 Push to the Nextcloud App Store with:
 ```bash
-APPSTORE_TOKEN=<token> SIGN_PRIVATE_KEY_FILE=/secure/path/privkey.pem DOWNLOAD_URL=https://public-host/opsdash-0.8.3.tar.gz make appstore-push VERSION=0.8.3
+APPSTORE_TOKEN=<token> SIGN_PRIVATE_KEY_FILE=/secure/path/privkey.pem DOWNLOAD_URL=https://public-host/opsdash-0.8.5.tar.gz make appstore-push VERSION=0.8.5
 ```
 Long-form internal release and runbook documentation now lives in the separate `opsdash-docs` and `opsdash-ops` workspace repos. Keep this repo focused on the app, its generic release commands, and contributor-facing basics.
 

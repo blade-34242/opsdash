@@ -97,6 +97,7 @@ export function useVersionOverlay(deps: VersionOverlayDeps) {
 
   async function closeOverlay() {
     const shouldPersistCurrent = activeEntry.value?.version === currentVersion.value && Boolean(currentEntry.value)
+    isOpen.value = false
     try {
       if (shouldPersistCurrent) {
         isSaving.value = true
@@ -104,6 +105,7 @@ export function useVersionOverlay(deps: VersionOverlayDeps) {
       }
       isOpen.value = false
     } catch (error) {
+      isOpen.value = true
       console.error('[opsdash] release notes persist failed', error)
       deps.notifyError('Failed to save release note state')
     } finally {

@@ -6,5 +6,8 @@
   { "nextcloud_branch": "stable33", "php_version": "8.2", "enabled": true },
   { "nextcloud_branch": "stable33", "php_version": "8.3", "enabled": true },
   { "nextcloud_branch": "stable34", "php_version": "8.2", "enabled": true },
-  { "nextcloud_branch": "stable34", "php_version": "8.3", "enabled": true }
+  { "nextcloud_branch": "stable34", "php_version": "8.3", "enabled": true },
+  { "nextcloud_branch": "stable35", "php_version": "8.3", "enabled": true },
+  { "nextcloud_branch": "stable35", "php_version": "8.4", "enabled": true },
+  { "nextcloud_branch": "stable35", "php_version": "8.5", "enabled": true }
 ]

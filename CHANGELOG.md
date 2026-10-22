@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.8.5 - 2026-10-22
+### Changed
+- Release preparation for 0.8.5.
+- Aligned both release/signing workflows with Nextcloud 35.
+- Replaced legacy global notification calls with visible, accessible app notifications.
+- Release notes close immediately while their dismissal is saved.
+- Updated the API smoke check for the configuration-only GET route.
+- Extended Nextcloud compatibility to `31-35`.
+- Added an isolated Nextcloud 35 local dev lane (`docker-compose35.yml`, `make start35`) on port `8096`.
+- Extended the shared Forgejo/GitHub CI matrix with Nextcloud 35 on PHP 8.3, 8.4, and 8.5.
+
+
 ## 0.8.3 - 2026-07-20
 ### Added
 - Added a redesigned `Time Summary (Overview)` widget focused on the current day and current week.

@@ -291,7 +291,15 @@ test('Onboarding wizard can be re-run from sidebar', async ({ page, baseURL }) =
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByRole('heading', { name: 'Welcome to Opsdash' })).toBeVisible()
 
-  await dialog.getByRole('button', { name: 'Close onboarding' }).click()
+  // Closing persists the current step before the dialog disappears.
+  await Promise.all([
+    page.waitForResponse(response =>
+      response.url().includes('/apps/opsdash/overview/persist')
+      && response.request().method() === 'POST'
+      && response.ok(),
+    ),
+    dialog.getByRole('button', { name: 'Close onboarding' }).click(),
+  ])
   await expect(dialog).toBeHidden()
 })
 
@@ -483,12 +491,19 @@ test('Dashboard handles seeded calendar events without load failures', async ({ 
   }
 
   try {
-    const seededResource = await page.request.get(resourceUrl)
-    expect(seededResource.ok()).toBeTruthy()
+    // DAV may briefly return 503 after a successful PUT while the calendar is locked.
+    await expect.poll(async () => {
+      const resource = await page.request.get(resourceUrl)
+      return resource.status()
+    }, { timeout: 30000 }).toBe(200)
 
     await page.getByRole('button', { name: 'Refresh' }).first().click()
     await expect.poll(async () => {
-      const response = await page.request.get(loadUrl)
+      const token = await page.evaluate(() => (window as any).OC?.requestToken || '')
+      const response = await page.request.post(loadUrl, {
+        headers: { requesttoken: token },
+        data: { range: 'week', offset: 0, cals: ['personal'], include: ['data'] },
+      })
       if (!response.ok()) {
         return false
       }
@@ -496,7 +511,7 @@ test('Dashboard handles seeded calendar events without load failures', async ({ 
       if (!payload || typeof payload !== 'object') {
         return false
       }
-      return !Object.prototype.hasOwnProperty.call(payload, 'error')
+      return payload.ok === true && typeof payload.stats?.balance_overview === 'object'
     }, { timeout: 30000 }).toBe(true)
   } finally {
     await removeCalendarResource(page, resourceUrl)

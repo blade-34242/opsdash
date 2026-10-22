@@ -20,13 +20,16 @@ Use it to answer three questions fast:
 - Presets and profile export/import for repeatable reporting
 - Guided onboarding for quick team setup
 
+### Compatibility
+Supports Nextcloud 31 through 35. Nextcloud 35 requires PHP 8.3 or later.
+
 ### Runs inside Nextcloud
 - Runs fully inside Nextcloud (no external analytics backend)
 - Per-user configuration persisted server-side
 - CSRF-protected write endpoints and standard Nextcloud permission model
 
 Opsdash is built for teams that already plan in calendars and want clear execution visibility without leaving Nextcloud.]]></description>
-  <version>0.8.3</version>
+  <version>0.8.5</version>
   <licence>AGPL-3.0-or-later</licence>
   <author>Gellert Innovation</author>
   <documentation>
@@ -54,7 +57,7 @@ Opsdash is built for teams that already plan in calendars and want clear executi
     </navigation>
   </navigations>
   <dependencies>
-    <nextcloud min-version="31" max-version="34"/>
+    <nextcloud min-version="31" max-version="35"/>
   </dependencies>
   <icon>app.svg</icon>
 </info>

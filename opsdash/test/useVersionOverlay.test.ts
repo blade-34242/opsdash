@@ -27,7 +27,7 @@ describe('useVersionOverlay', () => {
 
     expect(overlay.isOpen.value).toBe(true)
     expect(overlay.activeEntry.value?.version).toBe('0.7.5')
-    expect(overlay.entries.value.map((entry) => entry.version)).toEqual(['0.8.3', '0.8.2', '0.8.1', '0.8.0', '0.7.6', '0.7.5', '0.7.4'])
+    expect(overlay.entries.value.map((entry) => entry.version)).toEqual(['0.8.5', '0.8.3', '0.8.2', '0.8.1', '0.8.0', '0.7.6', '0.7.5', '0.7.4'])
   })
 
   it('marks the current version as seen when the current release closes', async () => {
@@ -62,6 +62,27 @@ describe('useVersionOverlay', () => {
     expect(onboardingState.value).toMatchObject({
       releaseNotesSeenVersion: '0.7.5',
     })
+    expect(overlay.isOpen.value).toBe(false)
+  })
+
+  it('closes immediately while the seen version is still being saved', async () => {
+    let finishSave!: (value: unknown) => void
+    const postJson = vi.fn(() => new Promise(resolve => { finishSave = resolve }))
+    const overlay = useVersionOverlay({
+      appVersion: ref('0.8.5'),
+      onboardingState: ref(null),
+      hasInitialLoad: ref(true),
+      isBlocked: computed(() => false),
+      route: () => '/persist',
+      postJson,
+      notifyError: vi.fn(),
+    })
+    await nextTick()
+    expect(overlay.isOpen.value).toBe(true)
+    const saving = overlay.closeOverlay()
+    expect(overlay.isOpen.value).toBe(false)
+    finishSave({})
+    await saving
     expect(overlay.isOpen.value).toBe(false)
   })
 

@@ -6,7 +6,7 @@ APP_BUILD_DIR := $(BUILD_DIR)/$(APP_NAME)
 VERSION ?= $(shell sed -n 's/.*<version>\(.*\)<\/version>.*/\1/p' $(SRC_DIR)/appinfo/info.xml | head -n 1)
 
 .PHONY: clean deps build test appstore sign upload appstore-push release
-.PHONY: smoke start start31 start32 start33 start34 stop status logs
+.PHONY: smoke start start31 start32 start33 start34 start35 stop status logs
 
 clean:
 	@echo "[make] Cleaning build artifacts"
@@ -24,6 +24,10 @@ build:
 start:
 	@echo "[make] Starting Nextcloud 33 dev stack on http://localhost:8093"
 	docker compose up -d nextcloud33
+
+start35:
+	@echo "[make] Starting Nextcloud 35 dev stack on http://localhost:8096"
+	docker compose up -d nextcloud35
 
 start34:
 	@echo "[make] Starting Nextcloud 34 dev stack on http://localhost:8095"
@@ -103,7 +107,7 @@ appstore: clean
 	  --exclude='.git' --exclude='.github' --exclude='.idea' --exclude='.vscode' \
 	  --exclude='node_modules' --exclude='.vite' --exclude='dist' \
 	  --exclude='playwright-report' --exclude='test-results' \
-	  --exclude='docs-private' \
+	  --exclude='docs-private' --exclude='tmp_*' \
 	  $(SRC_DIR)/ $(APP_BUILD_DIR)/
 	cd $(APP_BUILD_DIR) && npm ci
 	cd $(APP_BUILD_DIR) && npm run build

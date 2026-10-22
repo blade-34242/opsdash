@@ -27,7 +27,7 @@ env:
   APP_NAME: opsdash
   FORGEJO_BASE_URL: ${{ github.server_url }}
   RELEASE_API_BASE_URL: ${{ github.server_url }}/api/v1
-  NEXTCLOUD_RELEASE_BRANCH: stable33
+  NEXTCLOUD_RELEASE_BRANCH: stable35
 
 jobs:
   build_and_publish:

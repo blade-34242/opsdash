@@ -1,5 +1,10 @@
 <template>
   <div id="opsdash" class="opsdash" :class="[{ 'is-nav-collapsed': !navOpen }, opsdashThemeClass]">
+    <Teleport to="body">
+      <div v-if="notification" class="opsdash-notification" :role="notification.kind === 'error' ? 'alert' : 'status'">
+        {{ notification.message }}
+      </div>
+    </Teleport>
     <OnboardingWizard
       :key="onboardingRunId"
       :visible="onboardingWizardVisible"
@@ -576,19 +581,19 @@ import {
   widgetsRegistry,
 } from './services/widgetsRegistry'
 import { formatDateKey, getWeekNumber, parseDateKey } from './services/dateTime'
-// Lightweight notifications without @nextcloud/dialogs
-function notifySuccess(msg: string){
-  const w:any = window as any
-  if (w.OC?.Notification?.showTemporary) { w.OC.Notification.showTemporary(msg) }
-  else { console.log('SUCCESS:', msg) }
-}
-function notifyError(msg: string){
-  const w:any = window as any
-  if (w.OC?.Notification?.showTemporary) { w.OC.Notification.showTemporary(msg) }
-  else { console.error('ERROR:', msg); alert(msg) }
-}
-
 import { ref, watch, computed, onBeforeUnmount } from 'vue'
+
+const notification = ref<{ message: string; kind: 'success' | 'error' } | null>(null)
+let notificationTimer: ReturnType<typeof setTimeout> | undefined
+function showNotification(message: string, kind: 'success' | 'error') {
+  clearTimeout(notificationTimer)
+  notification.value = { message, kind }
+  notificationTimer = setTimeout(() => { notification.value = null }, 8000)
+}
+function notifySuccess(message: string) { showNotification(message, 'success') }
+function notifyError(message: string) { showNotification(message, 'error') }
+onBeforeUnmount(() => clearTimeout(notificationTimer))
+
 import { useDashboard, type OnboardingState } from '../composables/useDashboard'
 import { useDashboardPersistence } from '../composables/useDashboardPersistence'
 import { useDashboardSelection } from '../composables/useDashboardSelection'

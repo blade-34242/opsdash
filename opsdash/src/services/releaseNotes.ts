@@ -26,6 +26,23 @@ export interface ReleaseNotesEntry {
 
 const RELEASE_NOTES: ReleaseNotesEntry[] = [
   {
+    version: '0.8.5',
+    date: '2026-10-22',
+    title: 'Opsdash supports Nextcloud 35',
+    teaser: 'Opsdash 0.8.5 extends compatibility to Nextcloud 35.',
+    summary: 'This compatibility update adds Nextcloud 35 while retaining support for Nextcloud 31 through 34. The local development setup and shared CI matrix now include the new server release.',
+    highlights: [
+      'Supports Nextcloud 31 through 35.',
+      'Success and error messages now use accessible app notifications.',
+      'Release notes close immediately while the dismissal is saved.',
+      'Nextcloud 35 CI coverage uses PHP 8.3, 8.4, and 8.5.',
+      'Includes a dedicated Nextcloud 35 development environment for repeatable Calendar, Deck, and dashboard checks.',
+    ],
+    actions: [{ label: '↻ Reload dashboard', type: 'reload' }],
+    autoShow: true,
+    showInHistory: true,
+  },
+  {
     version: '0.8.3',
     date: '2026-07-20',
     title: 'Time Summary now reads like a daily control panel',

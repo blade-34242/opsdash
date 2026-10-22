@@ -28,7 +28,7 @@ concurrency:
 
 env:
   APP_NAME: opsdash
-  NEXTCLOUD_RELEASE_BRANCH: stable32
+  NEXTCLOUD_RELEASE_BRANCH: stable35
 
 jobs:
   build_and_publish:
