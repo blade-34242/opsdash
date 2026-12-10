@@ -81,12 +81,13 @@ class CalendarParsingService {
                                                 $dtEnd = $this->resolveVEventEnd($vevent, $dtStart);
                                                 if ($dtStart && $dtEnd) {
                                                     $summary = $this->extractVEventSummary($vevent);
+                                                    $allDay = $rowAllDay || $this->isAllDayDateValue($vevent->DTSTART);
                                                     $out[] = [
                                                         'calendar' => $calendarName,
                                                         'calendar_id' => $calendarId,
                                                         'summary' => $summary,
                                                         'title' => $summary,
-                                                        'allday' => $rowAllDay,
+                                                        'allday' => $allDay,
                                                         'start' => $dtStart->format('Y-m-d H:i:s'),
                                                         'end' => $dtEnd->format('Y-m-d H:i:s'),
                                                     ];
@@ -126,6 +127,7 @@ class CalendarParsingService {
                             $end = isset($payload['DTEND'])
                                 ? $this->parseStructuredDate($payload['DTEND'])
                                 : null;
+                            $allDay = $rowAllDay || $this->isAllDayDateValue($payload['DTSTART']);
                             $duration = isset($payload['DURATION'])
                                 ? $this->extractTextValue($payload['DURATION'])
                                 : null;
@@ -147,7 +149,7 @@ class CalendarParsingService {
                                     'calendar_id' => $calendarId,
                                     'summary' => $summary,
                                     'title' => $summary,
-                                    'allday' => $rowAllDay,
+                                    'allday' => $allDay,
                                     'start' => $start,
                                     'end' => $end,
                                 ];
@@ -165,12 +167,13 @@ class CalendarParsingService {
                                             $dtEnd = $this->resolveVEventEnd($vevent, $dtStart);
                                             if ($dtStart && $dtEnd) {
                                                 $summary = $this->extractVEventSummary($vevent);
+                                                $allDay = $rowAllDay || $this->isAllDayDateValue($vevent->DTSTART);
                                                 $out[] = [
                                                     'calendar' => $calendarName,
                                                     'calendar_id' => $calendarId,
                                                     'summary' => $summary,
                                                     'title' => $summary,
-                                                    'allday' => $rowAllDay,
+                                                    'allday' => $allDay,
                                                     'start' => $dtStart->format('Y-m-d H:i:s'),
                                                     'end' => $dtEnd->format('Y-m-d H:i:s'),
                                                 ];
@@ -237,12 +240,13 @@ class CalendarParsingService {
                                 $dtEnd = $this->resolveVEventEnd($vevent, $dtStart);
                                 if ($dtStart && $dtEnd) {
                                     $summary = $this->extractVEventSummary($vevent);
+                                    $allDay = $rowAllDay || $this->isAllDayDateValue($vevent->DTSTART);
                                     $out[] = [
                                         'calendar' => $calendarName,
                                         'calendar_id' => $calendarId,
                                         'summary' => $summary,
                                         'title' => $summary,
-                                        'allday' => $rowAllDay,
+                                        'allday' => $allDay,
                                         'start' => $dtStart->format('Y-m-d H:i:s'),
                                         'end' => $dtEnd->format('Y-m-d H:i:s'),
                                     ];
@@ -400,6 +404,47 @@ class CalendarParsingService {
             'start' => $start,
             'end' => $end,
         ];
+    }
+
+    private function isAllDayDateValue(mixed $value): bool {
+        if (is_object($value) && method_exists($value, 'getValue')) {
+            try {
+                $value = $value->getValue();
+            } catch (\Throwable) {
+                return false;
+            }
+        }
+
+        if (is_array($value)) {
+            $params = $value[1] ?? [];
+            if ($params instanceof \stdClass) {
+                $params = (array)$params;
+            }
+            if (is_array($params) && array_key_exists('VALUE', $params)) {
+                $valueType = $params['VALUE'];
+                if (is_array($valueType)) {
+                    $valueType = reset($valueType);
+                }
+                if (is_object($valueType) && method_exists($valueType, '__toString')) {
+                    $valueType = (string)$valueType;
+                }
+                if (is_string($valueType) && strtoupper($valueType) === 'DATE') {
+                    return true;
+                }
+            }
+
+            $value = $value[0] ?? $value;
+            if (is_array($value)) {
+                $value = $value['date'] ?? $value['datetime'] ?? null;
+            }
+        }
+
+        if (is_object($value) && method_exists($value, '__toString')) {
+            $value = (string)$value;
+        }
+
+        return is_string($value)
+            && (preg_match('/^\d{8}$/', $value) === 1 || preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1);
     }
 
     private function readObjectValue(object $row, array $methods, array $props): mixed {
