@@ -581,7 +581,7 @@ import {
   widgetsRegistry,
 } from './services/widgetsRegistry'
 import { formatDateKey, getWeekNumber, parseDateKey } from './services/dateTime'
-import { ref, watch, computed, onBeforeUnmount } from 'vue'
+import { ref, watch, computed, onBeforeUnmount, nextTick, onMounted } from 'vue'
 
 const notification = ref<{ message: string; kind: 'success' | 'error' } | null>(null)
 let notificationTimer: ReturnType<typeof setTimeout> | undefined
@@ -906,7 +906,6 @@ function setupItbScroll() {
   update()
 }
 
-import { nextTick, onMounted, watch } from 'vue'
 const itbRowHeight = ref(0)
 let itbFloatThreshold = 0
 

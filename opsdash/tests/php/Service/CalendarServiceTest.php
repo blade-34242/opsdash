@@ -47,6 +47,34 @@ final class CalendarServiceTest extends TestCase {
         $this->assertFalse($rows[0]['allday']);
     }
 
+    public function testParseRowsDetectsAllDayFromDateValueParameter(): void {
+        $service = new CalendarParsingService();
+
+        $raw = [
+            [
+                'objects' => [
+                    [
+                        'SUMMARY' => ['Vacation', []],
+                        'DTSTART' => [
+                            ['date' => '2025-12-15 00:00:00.000000', 'timezone' => 'UTC'],
+                            ['VALUE' => 'DATE'],
+                        ],
+                        'DTEND' => [
+                            ['date' => '2025-12-16 00:00:00.000000', 'timezone' => 'UTC'],
+                            ['VALUE' => 'DATE'],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $rows = $service->parseRows($raw, 'personal', 'personal');
+
+        $this->assertCount(1, $rows);
+        $this->assertSame('Vacation', $rows[0]['summary']);
+        $this->assertTrue($rows[0]['allday']);
+    }
+
     public function testParseRowsTopLevelStartEnd(): void {
         $service = new CalendarParsingService();
 
