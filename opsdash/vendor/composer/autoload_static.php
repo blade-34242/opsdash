@@ -13,16 +13,16 @@ class ComposerStaticInitdb7ffd513e3c367a129147cb6a20f6f6
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'PhpParser\\' => 10,
         ),
-        'O' => 
+        'O' =>
         array (
             'OCA\\Opsdash\\Tests\\' => 18,
             'OCA\\Opsdash\\' => 12,
         ),
-        'D' => 
+        'D' =>
         array (
             'Doctrine\\Instantiator\\' => 22,
             'DeepCopy\\' => 9,
@@ -30,23 +30,23 @@ class ComposerStaticInitdb7ffd513e3c367a129147cb6a20f6f6
     );
 
     public static $prefixDirsPsr4 = array (
-        'PhpParser\\' => 
+        'PhpParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
-        'OCA\\Opsdash\\Tests\\' => 
+        'OCA\\Opsdash\\Tests\\' =>
         array (
             0 => __DIR__ . '/../..' . '/tests/php',
         ),
-        'OCA\\Opsdash\\' => 
+        'OCA\\Opsdash\\' =>
         array (
             0 => __DIR__ . '/../..' . '/lib',
         ),
-        'Doctrine\\Instantiator\\' => 
+        'Doctrine\\Instantiator\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/instantiator/src/Doctrine/Instantiator',
         ),
-        'DeepCopy\\' => 
+        'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),

@@ -3,7 +3,7 @@
         'name' => 'gellertinnovation/opsdash',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'd7efcba67c94ff4b5aa35162604000882239015b',
+        'reference' => '6f67117974a1dcf04b2d3cd51747a3bf2a93f251',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'gellertinnovation/opsdash' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'd7efcba67c94ff4b5aa35162604000882239015b',
+            'reference' => '6f67117974a1dcf04b2d3cd51747a3bf2a93f251',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
